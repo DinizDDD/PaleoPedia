@@ -22,8 +22,8 @@ if (!$time) {
     if (!headers_sent()) {
         http_response_code(404);
     }
-    echo '<main class="time-info-page"><h1>Tempo geológico não encontrado</h1>';
-    echo '<p><a href="index.php?page=period">Voltar à escala geológica</a></p></main>';
+    echo '<main class="time-info-page"><h1>' . paleo_text('Tempo geológico não encontrado') . '</h1>';
+    echo '<p><a href="index.php?page=period">' . paleo_text('Voltar à escala geológica') . '</a></p></main>';
     return;
 }
 
@@ -33,10 +33,10 @@ function timeInfoEscape($value) {
 
 function timeInfoText($value) {
     if ($value === null || trim($value) === '') {
-        return 'Informação ainda não cadastrada.';
+        return paleo_text('Informação ainda não cadastrada.');
     }
 
-    return nl2br(timeInfoEscape($value));
+    return paleo_text($value, false, true);
 }
 
 function formatGeologicalAmount($millionYears) {
@@ -44,37 +44,37 @@ function formatGeologicalAmount($millionYears) {
 
     if ($millionYears >= 1000) {
         $billions = $millionYears / 1000;
-        $formatted = number_format($billions, 7, ',', '.');
-        $formatted = rtrim(rtrim($formatted, '0'), ',');
+        $formatted = number_format($billions, 7, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.');
+        $formatted = rtrim(rtrim($formatted, '0'), paleo_is_english() ? '.' : ',');
 
-        return $formatted . ($billions == 1.0 ? ' bilhão de anos' : ' bilhões de anos');
+        return $formatted . (paleo_is_english() ? ' billion years' : ($billions == 1.0 ? ' bilhão de anos' : ' bilhões de anos'));
     }
 
     if ($millionYears >= 1) {
-        $formatted = number_format($millionYears, 4, ',', '.');
-        $formatted = rtrim(rtrim($formatted, '0'), ',');
+        $formatted = number_format($millionYears, 4, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.');
+        $formatted = rtrim(rtrim($formatted, '0'), paleo_is_english() ? '.' : ',');
 
-        return $formatted . ($millionYears == 1.0 ? ' milhão de anos' : ' milhões de anos');
+        return $formatted . (paleo_is_english() ? ' million years' : ($millionYears == 1.0 ? ' milhão de anos' : ' milhões de anos'));
     }
 
     $years = (int) round($millionYears * 1000000);
 
-    return number_format($years, 0, ',', '.') . ($years === 1 ? ' ano' : ' anos');
+    return number_format($years, 0, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.') . (paleo_is_english() ? ($years === 1 ? ' year' : ' years') : ($years === 1 ? ' ano' : ' anos'));
 }
 
 function formatGeologicalDate($value) {
     if ($value === null || $value === '') {
-        return 'Não informado';
+        return paleo_is_english() ? 'Not specified' : 'Não informado';
     }
 
     $value = (float) $value;
 
     if ($value < 0) {
-        return 'Não informado';
+        return paleo_is_english() ? 'Not specified' : 'Não informado';
     }
 
     if ($value == 0.0) {
-        return 'Presente';
+        return paleo_is_english() ? 'Present' : 'Presente';
     }
 
     return formatGeologicalAmount($value);
@@ -82,7 +82,7 @@ function formatGeologicalDate($value) {
 
 function formatGeologicalDuration($begin, $end) {
     if ($begin === null || $end === null || $begin === '' || $end === '') {
-        return 'Não informado';
+        return paleo_is_english() ? 'Not specified' : 'Não informado';
     }
 
     $duration = abs((float) $begin - (float) $end);
@@ -241,37 +241,37 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
     <section class="time-info-hero">
         <div class="time-info-hero-banner">
             <?php if ($hasBannerImage): ?>
-                <img src="<?= timeInfoEscape($bannerImage['_path']); ?>" alt="<?= timeInfoEscape($bannerImage['legenda'] ?: $time['name']); ?>">
+                <img src="<?= timeInfoEscape($bannerImage['_path']); ?>" alt="<?= paleo_text($bannerImage['legenda'] ?: $time['name']); ?>">
             <?php endif; ?>
             <div class="time-info-hero-overlay"></div>
             <div class="time-info-hero-content">
                 <div class="time-info-breadcrumb">
                     <a href="index.php?page=period">
-                        Tempo geológico
+                        <?= paleo_text('Tempo geológico'); ?>
                     </a>
                         <?php foreach ($hierarchy as $index => $item): ?>
                             <span>/</span>
                             <?php if ($index === count($hierarchy) - 1): ?>
-                                <strong><?= timeInfoEscape($item['name']); ?></strong>
+                                <strong><?= paleo_text($item['name']); ?></strong>
                             <?php else: ?>
                                 <a href="index.php?page=time_info&slug=<?= urlencode($item['slug']); ?>">
-                                    <?= timeInfoEscape($item['name']); ?>
+                                    <?= paleo_text($item['name']); ?>
                                 </a>
                             <?php endif; ?>
                         <?php endforeach; ?>
                 </div>
 
                 <span class="time-info-type">
-                    <?= timeInfoEscape($typeName); ?>
+                    <?= paleo_text($typeName); ?>
                 </span>
-                <h1><?= timeInfoEscape($time['name']); ?></h1>
+                <h1><?= paleo_text($time['name']); ?></h1>
                 <div class="time-info-date">
                     <?= timeInfoEscape($beginDate); ?>
                     <span>—</span>
                     <?= timeInfoEscape($endDate); ?>
                 </div>
                 <p>
-                    <?= timeInfoEscape($time['summary'] ?: 'Informações sobre esta divisão do tempo geológico.'); ?>
+                    <?= paleo_text($time['summary'] ?: 'Informações sobre esta divisão do tempo geológico.'); ?>
                 </p>
             </div>
         </div>
@@ -281,42 +281,41 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
 
     <section class="time-info-basic-section">
         <div class="time-info-section-title">
-            <span>VISÃO GERAL</span>
-            <h2>Informações gerais</h2>
+            <span><?= paleo_text('VISÃO GERAL'); ?></span>
+            <h2><?= paleo_text('Informações gerais'); ?></h2>
             <p>
-                Conheça a posição desta divisão na escala do tempo geológico
-                e suas principais características.
+                <?= paleo_text('Conheça a posição desta divisão na escala do tempo geológico e suas principais características.'); ?>
             </p>
         </div>
 
         <div class="time-info-facts-grid">
             <article class="time-info-fact">
-                <span>CLASSIFICAÇÃO</span>
-                <strong><?= timeInfoEscape($typeName); ?></strong>
+                <span><?= paleo_text('CLASSIFICAÇÃO'); ?></span>
+                <strong><?= paleo_text($typeName); ?></strong>
             </article>
 
             <article class="time-info-fact">
-                <span>INÍCIO</span>
+                <span><?= paleo_text('INÍCIO'); ?></span>
                 <strong><?= timeInfoEscape($beginDate); ?></strong>
             </article>
 
             <article class="time-info-fact">
-                <span>TÉRMINO</span>
+                <span><?= paleo_text('TÉRMINO'); ?></span>
                 <strong><?= timeInfoEscape($endDate); ?></strong>
             </article>
 
             <article class="time-info-fact">
-                <span>DURAÇÃO</span>
+                <span><?= paleo_text('DURAÇÃO'); ?></span>
                 <strong><?= timeInfoEscape($duration); ?></strong>
             </article>
 
             <article class="time-info-fact time-info-fact-wide">
-                <span>DIVISÃO SUPERIOR</span>
+                <span><?= paleo_text('DIVISÃO SUPERIOR'); ?></span>
                 <strong>
                     <?php if (count($hierarchy) > 1): ?>
-                        <?= timeInfoEscape($hierarchy[count($hierarchy) - 2]['name']); ?>
+                        <?= paleo_text($hierarchy[count($hierarchy) - 2]['name']); ?>
                     <?php else: ?>
-                        Não possui divisão superior cadastrada.
+                        <?= paleo_text('Não possui divisão superior cadastrada.'); ?>
                     <?php endif; ?>
                 </strong>
             </article>
@@ -328,36 +327,35 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
     <section class="time-info-context-section">
         <div class="time-info-content">
             <div class="time-info-section-title time-info-section-title-dark">
-                <span>O PLANETA NO PASSADO</span>
-                <h2>Contexto geológico</h2>
+                <span><?= paleo_text('O PLANETA NO PASSADO'); ?></span>
+                <h2><?= paleo_text('Contexto geológico'); ?></h2>
                 <p>
-                    As condições físicas e ambientais da Terra durante
-                    <?= timeInfoEscape($time['name']); ?>.
+                    <?= paleo_text('As condições físicas e ambientais da Terra durante ' . $time['name'] . '.'); ?>
                 </p>
             </div>
 
             <div class="time-info-editorial-grid">
                 <article class="time-info-editorial-card">
-                    <span>01 / CONTINENTES</span>
-                    <h3>Configuração continental</h3>
+                    <span><?= paleo_text('01 / CONTINENTES'); ?></span>
+                    <h3><?= paleo_text('Configuração continental'); ?></h3>
                     <p><?= timeInfoText($time['continental_configuration']); ?></p>
                 </article>
 
                 <article class="time-info-editorial-card">
-                    <span>02 / CLIMA</span>
-                    <h3>Condições climáticas</h3>
+                    <span><?= paleo_text('02 / CLIMA'); ?></span>
+                    <h3><?= paleo_text('Condições climáticas'); ?></h3>
                     <p><?= timeInfoText($time['climate']); ?></p>
                 </article>
 
                 <article class="time-info-editorial-card">
-                    <span>03 / OCEANOS</span>
-                    <h3>Oceanos e mares</h3>
+                    <span><?= paleo_text('03 / OCEANOS'); ?></span>
+                    <h3><?= paleo_text('Oceanos e mares'); ?></h3>
                     <p><?= timeInfoText($time['oceans']); ?></p>
                 </article>
 
                 <article class="time-info-editorial-card">
-                    <span>04 / VEGETAÇÃO</span>
-                    <h3>Vegetação</h3>
+                    <span><?= paleo_text('04 / VEGETAÇÃO'); ?></span>
+                    <h3><?= paleo_text('Vegetação'); ?></h3>
                     <p><?= timeInfoText($time['vegetation']); ?></p>
                 </article>
             </div>
@@ -377,8 +375,8 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
                     <div class="time-info-environment-content">
                         <div class="time-info-environment-text">
                             <div class="time-info-section-title">
-                                <span>ECOSSISTEMAS</span>
-                                <h2>Ambientes e paisagens</h2>
+                                <span><?= paleo_text('ECOSSISTEMAS'); ?></span>
+                                <h2><?= paleo_text('Ambientes e paisagens'); ?></h2>
                             </div>
 
                             <p><?= timeInfoText($time['environments']); ?></p>
@@ -392,11 +390,10 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
             <div class="time-info-biodiversity-section">
                 <div class="time-info-biodiversity-content">
                     <div class="time-info-section-title">
-                        <span>VIDA NO PASSADO</span>
-                        <h2>Biodiversidade</h2>
+                        <span><?= paleo_text('VIDA NO PASSADO'); ?></span>
+                        <h2><?= paleo_text('Biodiversidade'); ?></h2>
                         <p>
-                            As principais formas de vida e transformações biológicas
-                            associadas a este intervalo geológico.
+                            <?= paleo_text('As principais formas de vida e transformações biológicas associadas a este intervalo geológico.'); ?>
                         </p>
                     </div>
                     <div class="time-info-biodiversity-text">
@@ -413,11 +410,10 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
         <section class="time-info-events-section">
             <div class="time-info-events-content">
                 <div class="time-info-section-title time-info-section-title-dark">
-                    <span>MARCOS HISTÓRICOS</span>
-                    <h2>Principais acontecimentos e curiosidades</h2>
+                    <span><?= paleo_text('MARCOS HISTÓRICOS'); ?></span>
+                    <h2><?= paleo_text('Principais acontecimentos e curiosidades'); ?></h2>
                     <p>
-                        Acontecimentos geológicos, ambientais, evolutivos e curiosidades 
-                        marcantes durante este intervalo.
+                        <?= paleo_text('Acontecimentos geológicos, ambientais, evolutivos e curiosidades marcantes durante este intervalo.'); ?>
                     </p>
                 </div>
 
@@ -433,11 +429,10 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
     <section class="time-info-species-section">
         <div class="time-info-species-content">
             <div class="time-info-section-title">
-                <span>REGISTRO FÓSSIL</span>
-                <h2>Espécies deste tempo</h2>
+                <span><?= paleo_text('REGISTRO FÓSSIL'); ?></span>
+                <h2><?= paleo_text('Espécies deste tempo'); ?></h2>
                 <p>
-                    Espécies cadastradas na Paleopedia que viveram durante
-                    <?= timeInfoEscape($time['name']); ?> ou em alguma de suas subdivisões.
+                    <?= paleo_text('Espécies cadastradas na Paleopedia que viveram durante ' . $time['name'] . ' ou em alguma de suas subdivisões.'); ?>
                 </p>
             </div>
 
@@ -456,22 +451,22 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
                                 <?php if ($speciesImageExists): ?>
                                     <img
                                         src="<?= timeInfoEscape($specie['image_path']); ?>"
-                                        alt="<?= timeInfoEscape($specie['name']); ?>"
+                                        alt="<?= paleo_text($specie['name']); ?>"
                                     >
                                 <?php else: ?>
                                     <div class="time-info-no-image">
-                                        <span>Imagem indisponível</span>
+                                        <span><?= paleo_text('Imagem indisponível'); ?></span>
                                     </div>
                                 <?php endif; ?>
                             </div>
 
                             <div class="time-info-species-card-content">
-                                <strong><?= timeInfoEscape($specie['name']); ?></strong>
-                                <span>
+                                <strong><?= paleo_text($specie['name']); ?></strong>
+                                <span translate="no">
                                     <?= timeInfoEscape($specie['scientific_name']); ?>
                                 </span>
                                 <div class="time-info-species-link">
-                                    Conhecer espécie
+                                    <?= paleo_text('Conhecer espécie'); ?>
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </div>
                             </div>
@@ -484,8 +479,7 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
                 <div class="time-info-empty">
                     <i class="fa-solid fa-bone"></i>
                     <p>
-                        Ainda não existem espécies cadastradas para esta
-                        divisão do tempo geológico.
+                        <?= paleo_text('Ainda não existem espécies cadastradas para esta divisão do tempo geológico.'); ?>
                     </p>
                 </div>
             <?php endif; ?>
@@ -498,11 +492,10 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
         <section class="time-info-divisions-section">
             <div class="time-info-divisions-content">
                 <div class="time-info-section-title time-info-section-title-dark">
-                    <span>ESCALA DO TEMPO GEOLÓGICO</span>
-                    <h2>Divisões internas</h2>
+                    <span><?= paleo_text('ESCALA DO TEMPO GEOLÓGICO'); ?></span>
+                    <h2><?= paleo_text('Divisões internas'); ?></h2>
                     <p>
-                        Explore as subdivisões que compõem
-                        <?= timeInfoEscape($time['name']); ?>.
+                        <?= paleo_text('Explore as subdivisões que compõem ' . $time['name'] . '.'); ?>
                     </p>
                 </div>
 
@@ -514,9 +507,9 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
                         >
                             <div class="time-info-division-main">
                                 <span>
-                                    <?= timeInfoEscape($typeNames[$child['type']] ?? 'Divisão geológica'); ?>
+                                    <?= paleo_text($typeNames[$child['type']] ?? 'Divisão geológica'); ?>
                                 </span>
-                                <h3><?= timeInfoEscape($child['name']); ?></h3>
+                                <h3><?= paleo_text($child['name']); ?></h3>
                             </div>
 
                             <div class="time-info-division-date">
@@ -539,7 +532,7 @@ if ($bannerImage && !empty($bannerImage['_path'])) {
 
         <a href="index.php?page=period">
             <i class="fa-solid fa-arrow-left"></i>
-            Voltar à escala do tempo geológico
+            <?= paleo_text('Voltar à escala do tempo geológico'); ?>
         </a>
     </section>
 </main>

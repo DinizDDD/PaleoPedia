@@ -105,18 +105,18 @@ $scalePages = [
 
     <section class="period-intro">
         <div class="period-hero">
-            <img class="period-hero-image" src="assets/images/period/period_banner.jpg" alt="Representação da história geológica da Terra">
+            <img class="period-hero-image" src="assets/images/period/period_banner.jpg" alt="<?= paleo_text('Representação da história geológica da Terra'); ?>">
             <div class="period-hero-overlay"></div>
             <div class="period-hero-content">
                 <span class="period-hero-label">
-                    A HISTÓRIA DO NOSSO PLANETA
+                    <?= paleo_text('A HISTÓRIA DO NOSSO PLANETA'); ?>
                 </span>
 
                 <h1>
-                    TEMPO <span>GEOLÓGICO</span>
+                    <?= paleo_is_english() ? 'GEOLOGICAL' : 'TEMPO'; ?> <span><?= paleo_is_english() ? 'TIME' : 'GEOLÓGICO'; ?></span>
                 </h1>
                 <a href="#geological-scale" class="period-hero-link">
-                    EXPLORAR A ESCALA GEOLÓGICA
+                    <?= paleo_text('EXPLORAR A ESCALA GEOLÓGICA'); ?>
                     <i class="fa-solid fa-arrow-down"></i>
                 </a>
             </div>
@@ -125,31 +125,21 @@ $scalePages = [
         <div class="period-introduction">
             <div class="period-introduction-content">
                 <div class="period-introduction-text">
-                    <span>01 — INTRODUÇÃO</span>
-                    <h2>O QUE É O TEMPO GEOLÓGICO?</h2>
+                    <span><?= paleo_text('01 — INTRODUÇÃO'); ?></span>
+                    <h2><?= paleo_text('O QUE É O TEMPO GEOLÓGICO?'); ?></h2>
                     <p>
-                        O tempo geológico representa toda a história da Terra,
-                        desde sua formação, há aproximadamente 4,54 bilhões de
-                        anos, até os dias atuais. Para compreender essa enorme
-                        escala de tempo, os cientistas organizaram a história
-                        do planeta em diferentes divisões, permitindo estudar
-                        suas transformações geológicas, climáticas e biológicas.
+                        <?= paleo_text('O tempo geológico representa toda a história da Terra, desde sua formação, há aproximadamente 4,54 bilhões de anos, até os dias atuais. Para compreender essa enorme escala de tempo, os cientistas organizaram a história do planeta em diferentes divisões, permitindo estudar suas transformações geológicas, climáticas e biológicas.'); ?>
                     </p>
                     <p>
-                        Cada divisão representa um intervalo marcado por
-                        acontecimentos importantes, como mudanças na
-                        configuração dos continentes, alterações ambientais,
-                        surgimento de grupos de organismos e grandes eventos
-                        de extinção.
+                        <?= paleo_text('Cada divisão representa um intervalo marcado por acontecimentos importantes, como mudanças na configuração dos continentes, alterações ambientais, surgimento de grupos de organismos e grandes eventos de extinção.'); ?>
                     </p>
                 </div>
 
                 <div class="period-introduction-highlight">
-                    <span>4,54</span>
-                    <strong>BILHÕES DE ANOS</strong>
+                    <span> <?= paleo_is_english() ? '4.54' : '4,54'; ?> </span>
+                    <strong><?= paleo_text('BILHÕES DE ANOS'); ?></strong>
                     <p>
-                        Idade aproximada da Terra, estimada por meio de
-                        evidências geológicas e datações radiométricas.
+                        <?= paleo_text('Idade aproximada da Terra, estimada por meio de evidências geológicas e datações radiométricas.'); ?>
                     </p>
                 </div>
             </div>
@@ -160,96 +150,84 @@ $scalePages = [
 
     <section class="period-hierarchy">
         <div class="period-section-heading">
-            <span>02 — ORGANIZAÇÃO</span>
-            <h2>COMO O TEMPO GEOLÓGICO É DIVIDIDO?</h2>
+            <span><?= paleo_text('02 — ORGANIZAÇÃO'); ?></span>
+            <h2><?= paleo_text('COMO O TEMPO GEOLÓGICO É DIVIDIDO?'); ?></h2>
             <p>
-                A escala do tempo geológico é organizada em unidades
-                hierárquicas, que vão dos maiores intervalos de tempo
-                até subdivisões mais específicas.
+                <?= paleo_text('A escala do tempo geológico é organizada em unidades hierárquicas, que vão dos maiores intervalos de tempo até subdivisões mais específicas.'); ?>
             </p>
         </div>
         <div class="period-hierarchy-table-wrapper">
             <table class="period-hierarchy-table">
                 <thead>
                     <tr>
-                        <th>Divisão</th>
-                        <th>Descrição</th>
-                        <th>Organização</th>
+                        <th><?= paleo_text('Divisão'); ?></th>
+                        <th><?= paleo_text('Descrição'); ?></th>
+                        <th><?= paleo_text('Organização'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>
-                            <span class="hierarchy-level">1º</span>
-                            <strong>Éon</strong>
+                            <span class="hierarchy-level"><?= paleo_is_english() ? '1st' : '1º'; ?></span>
+                            <strong><?= paleo_text('Éon'); ?></strong>
                         </td>
                         <td>
-                            Representa os maiores intervalos da história
-                            da Terra, abrangendo bilhões de anos e grandes
-                            transformações no planeta.
+                            <?= paleo_text('Representa os maiores intervalos da história da Terra, abrangendo bilhões de anos e grandes transformações no planeta.'); ?>
                         </td>
                         <td>
-                            Subdivide-se em eras.
+                            <?= paleo_text('Subdivide-se em eras.'); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <span class="hierarchy-level">2º</span>
-                            <strong>Era</strong>
+                            <span class="hierarchy-level"><?= paleo_is_english() ? '2nd' : '2º'; ?></span>
+                            <strong><?= paleo_text('Era'); ?></strong>
                         </td>
                         <td>
-                            Reúne intervalos marcados por importantes
-                            mudanças na vida, na geologia e nas condições
-                            ambientais da Terra.
+                            <?= paleo_text('Reúne intervalos marcados por importantes mudanças na vida, na geologia e nas condições ambientais da Terra.'); ?>
                         </td>
                         <td>
-                            Subdivide-se em períodos.
+                            <?= paleo_text('Subdivide-se em períodos.'); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <span class="hierarchy-level">3º</span>
-                            <strong>Período</strong>
+                            <span class="hierarchy-level"><?= paleo_is_english() ? '3rd' : '3º'; ?></span>
+                            <strong><?= paleo_text('Período'); ?></strong>
                         </td>
                         <td>
-                            Divide as eras em intervalos menores,
-                            caracterizados por transformações geológicas,
-                            climáticas e biológicas.
+                            <?= paleo_text('Divide as eras em intervalos menores, caracterizados por transformações geológicas, climáticas e biológicas.'); ?>
                         </td>
                         <td>
-                            Subdivide-se em épocas.
+                            <?= paleo_text('Subdivide-se em épocas.'); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <span class="hierarchy-level">4º</span>
-                            <strong>Época</strong>
+                            <span class="hierarchy-level"><?= paleo_is_english() ? '4th' : '4º'; ?></span>
+                            <strong><?= paleo_text('Época'); ?></strong>
                         </td>
                         <td>
-                            Representa subdivisões dos períodos,
-                            permitindo identificar mudanças ocorridas
-                            em intervalos mais específicos.
+                            <?= paleo_text('Representa subdivisões dos períodos, permitindo identificar mudanças ocorridas em intervalos mais específicos.'); ?>
                         </td>
                         <td>
-                            Subdivide-se em idades.
+                            <?= paleo_text('Subdivide-se em idades.'); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <span class="hierarchy-level">5º</span>
-                            <strong>Idade</strong>
+                            <span class="hierarchy-level"><?= paleo_is_english() ? '5th' : '5º'; ?></span>
+                            <strong><?= paleo_text('Idade'); ?></strong>
                         </td>
                         <td>
-                            Corresponde às menores unidades da escala
-                            apresentada, utilizadas para representar
-                            intervalos mais detalhados da história geológica.
+                            <?= paleo_text('Corresponde às menores unidades da escala apresentada, utilizadas para representar intervalos mais detalhados da história geológica.'); ?>
                         </td>
                         <td>
-                            É a menor subdivisão dessa hierarquia.
+                            <?= paleo_text('É a menor subdivisão dessa hierarquia.'); ?>
                         </td>
                     </tr>
                 </tbody>
@@ -259,9 +237,7 @@ $scalePages = [
         <div class="period-hierarchy-note">
             <i class="fa-solid fa-circle-info"></i>
             <p>
-                Essas unidades seguem uma hierarquia: os éons são
-                subdivididos em eras, as eras em períodos, os períodos
-                em épocas e as épocas em idades.
+                <?= paleo_text('Essas unidades seguem uma hierarquia: os éons são subdivididos em eras, as eras em períodos, os períodos em épocas e as épocas em idades.'); ?>
             </p>
         </div>
     </section>
@@ -270,26 +246,24 @@ $scalePages = [
 
     <section class="period-scale" id="geological-scale">
         <div class="period-section-heading">
-            <span>03 — ESCALA GEOLÓGICA</span>
-            <h2>A ESCALA ESTRATIGRÁFICA DA TERRA</h2>
+            <span><?= paleo_text('03 — ESCALA GEOLÓGICA'); ?></span>
+            <h2><?= paleo_text('A ESCALA ESTRATIGRÁFICA DA TERRA'); ?></h2>
             <p>
-                Explore a organização do tempo geológico, desde os grandes
-                intervalos da história terrestre até suas subdivisões mais
-                específicas. Selecione uma divisão para conhecer seus detalhes.
+                <?= paleo_text('Explore a organização do tempo geológico, desde os grandes intervalos da história terrestre até suas subdivisões mais específicas. Selecione uma divisão para conhecer seus detalhes.'); ?>
             </p>
         </div>
 
         <?php if (!empty($scaleTableRows)) { ?>
-            <p class="period-scroll-hint" id="period-scroll-hint">↔ Deslize a tabela para os lados para explorar todas as divisões.</p>
-            <div class="period-scale-table-wrapper" role="region" tabindex="0" aria-label="Tabela da escala geológica" aria-describedby="period-scroll-hint">
+            <p class="period-scroll-hint" id="period-scroll-hint"><?= paleo_text('↔ Deslize a tabela para os lados para explorar todas as divisões.'); ?></p>
+            <div class="period-scale-table-wrapper" role="region" tabindex="0" aria-label="<?= paleo_text('Tabela da escala geológica'); ?>" aria-describedby="period-scroll-hint">
                 <table class="period-scale-table">
                     <thead>
                         <tr>
-                            <th scope="col">Éon</th>
-                            <th scope="col">Era</th>
-                            <th scope="col">Período</th>
-                            <th scope="col">Época</th>
-                            <th scope="col">Idade</th>
+                            <th scope="col"><?= paleo_text('Éon'); ?></th>
+                            <th scope="col"><?= paleo_text('Era'); ?></th>
+                            <th scope="col"><?= paleo_text('Período'); ?></th>
+                            <th scope="col"><?= paleo_text('Época'); ?></th>
+                            <th scope="col"><?= paleo_text('Idade'); ?></th>
                         </tr>
                     </thead>
 
@@ -313,16 +287,12 @@ $scalePages = [
                                     <?php if ($type === 'idade' && !empty($ages)) { ?>
                                         <?php
                                             $ageCount = count($ages);
-                                            $parentName = htmlspecialchars(
-                                                $path[count($path) - 1]['name'],
-                                                ENT_QUOTES,
-                                                'UTF-8'
-                                            );
+                                            $parentName = $path[count($path) - 1]['name'];
                                         ?>
                                         <td class="period-scale-cell period-scale-cell-idade">
                                             <details class="period-scale-age-dropdown">
-                                                <summary aria-label="Mostrar ou ocultar as <?= $ageCount; ?> idades de <?= $parentName; ?>">
-                                                    <span><?= $ageCount; ?> <?= $ageCount === 1 ? 'idade' : 'idades'; ?></span>
+                                                <summary aria-label="<?= paleo_text('Mostrar ou ocultar as idades de'); ?> <?= paleo_text($parentName); ?>">
+                                                    <span><?= $ageCount; ?> <?= paleo_text($ageCount === 1 ? 'idade' : 'idades'); ?></span>
                                                     <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                                                 </summary>
                                                 <div class="period-scale-age-items">
@@ -331,7 +301,7 @@ $scalePages = [
                                                             href="index.php?page=<?= $scalePages['idade']; ?>&slug=<?= urlencode($age['slug']); ?>"
                                                             class="period-scale-link period-scale-age-link"
                                                         >
-                                                            <?= htmlspecialchars($age['name'], ENT_QUOTES, 'UTF-8'); ?>
+                                                            <?= paleo_text($age['name']); ?>
                                                         </a>
                                                     <?php } ?>
                                                 </div>
@@ -394,11 +364,7 @@ $scalePages = [
 
                                         $page = $scalePages[$type];
                                         $slug = urlencode($division['slug']);
-                                        $name = htmlspecialchars(
-                                            $division['name'],
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        );
+                                        $name = paleo_text($division['name']);
                                     ?>
 
                                     <td
@@ -422,15 +388,13 @@ $scalePages = [
             <div class="period-scale-legend">
                 <i class="fa-solid fa-circle-info"></i>
                 <p>
-                    Selecione uma das divisões da tabela para explorar sua
-                    página individual e consultar informações sobre sua
-                    duração, características geológicas e acontecimentos.
+                    <?= paleo_text('Selecione uma das divisões da tabela para explorar sua página individual e consultar informações sobre sua duração, características geológicas e acontecimentos.'); ?>
                 </p>
             </div>
 
         <?php } else { ?>
             <p class="period-empty-message">
-                Nenhuma divisão do tempo geológico foi cadastrada até o momento.
+                <?= paleo_text('Nenhuma divisão do tempo geológico foi cadastrada até o momento.'); ?>
             </p>
         <?php } ?>
     </section>
@@ -441,12 +405,10 @@ $scalePages = [
         <div class="period-science-content">
 
             <div class="period-section-heading period-section-heading-light">
-                <span>04 — INVESTIGAÇÃO CIENTÍFICA</span>
-                <h2>COMO OS CIENTISTAS DETERMINAM O TEMPO GEOLÓGICO?</h2>
+                <span><?= paleo_text('04 — INVESTIGAÇÃO CIENTÍFICA'); ?></span>
+                <h2><?= paleo_text('COMO OS CIENTISTAS DETERMINAM O TEMPO GEOLÓGICO?'); ?></h2>
                 <p>
-                    A divisão da história da Terra não é feita de maneira
-                    aleatória. Ela é estabelecida por meio da análise de
-                    evidências preservadas nas rochas e nos fósseis.
+                    <?= paleo_text('A divisão da história da Terra não é feita de maneira aleatória. Ela é estabelecida por meio da análise de evidências preservadas nas rochas e nos fósseis.'); ?>
                 </p>
             </div>
 
@@ -455,12 +417,9 @@ $scalePages = [
                     <div class="period-science-icon">
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
-                    <h3>Camadas de rochas</h3>
+                    <h3><?= paleo_text('Camadas de rochas'); ?></h3>
                     <p>
-                        A estratigrafia estuda as camadas de rochas e suas
-                        relações. Em muitos casos, as camadas inferiores
-                        são mais antigas que as superiores, ajudando a
-                        estabelecer a sequência dos acontecimentos.
+                        <?= paleo_text('A estratigrafia estuda as camadas de rochas e suas relações. Em muitos casos, as camadas inferiores são mais antigas que as superiores, ajudando a estabelecer a sequência dos acontecimentos.'); ?>
                     </p>
                 </article>
 
@@ -468,12 +427,9 @@ $scalePages = [
                     <div class="period-science-icon">
                         <i class="fa-solid fa-bone"></i>
                     </div>
-                    <h3>Fósseis</h3>
+                    <h3><?= paleo_text('Fósseis'); ?></h3>
                     <p>
-                        Os fósseis permitem identificar organismos que
-                        viveram em diferentes épocas. Algumas espécies
-                        são especialmente importantes para reconhecer
-                        e comparar camadas geológicas.
+                        <?= paleo_text('Os fósseis permitem identificar organismos que viveram em diferentes épocas. Algumas espécies são especialmente importantes para reconhecer e comparar camadas geológicas.'); ?>
                     </p>
                 </article>
 
@@ -481,12 +437,9 @@ $scalePages = [
                     <div class="period-science-icon">
                         <i class="fa-solid fa-atom"></i>
                     </div>
-                    <h3>Datação radiométrica</h3>
+                    <h3><?= paleo_text('Datação radiométrica'); ?></h3>
                     <p>
-                        A análise do decaimento de elementos radioativos
-                        em minerais permite estimar a idade de determinadas
-                        rochas e estabelecer datas para acontecimentos
-                        geológicos.
+                        <?= paleo_text('A análise do decaimento de elementos radioativos em minerais permite estimar a idade de determinadas rochas e estabelecer datas para acontecimentos geológicos.'); ?>
                     </p>
                 </article>
 
@@ -494,12 +447,9 @@ $scalePages = [
                     <div class="period-science-icon">
                         <i class="fa-solid fa-earth-americas"></i>
                     </div>
-                    <h3>Mudanças ambientais</h3>
+                    <h3><?= paleo_text('Mudanças ambientais'); ?></h3>
                     <p>
-                        Alterações climáticas, variações no nível dos mares,
-                        mudanças na vegetação e grandes eventos geológicos
-                        também ajudam a reconhecer transformações
-                        importantes na história do planeta.
+                        <?= paleo_text('Alterações climáticas, variações no nível dos mares, mudanças na vegetação e grandes eventos geológicos também ajudam a reconhecer transformações importantes na história do planeta.'); ?>
                     </p>
                 </article>
             </div>
@@ -510,79 +460,66 @@ $scalePages = [
 
     <section class="period-events">
         <div class="period-section-heading">
-            <span>05 — GRANDES TRANSFORMAÇÕES</span>
-            <h2>ACONTECIMENTOS QUE MARCARAM A TERRA</h2>
+            <span><?= paleo_text('05 — GRANDES TRANSFORMAÇÕES'); ?></span>
+            <h2><?= paleo_text('ACONTECIMENTOS QUE MARCARAM A TERRA'); ?></h2>
             <p>
-                Ao longo de bilhões de anos, diversos acontecimentos
-                transformaram profundamente o planeta e a evolução da vida.
+                <?= paleo_text('Ao longo de bilhões de anos, diversos acontecimentos transformaram profundamente o planeta e a evolução da vida.'); ?>
             </p>
         </div>
 
         <div class="period-events-grid">
             <article class="period-event-card">
                 <div class="period-event-image">
-                    <img src="assets/images/period/pangea.jpg" alt="Representação do supercontinente Pangeia" loading="lazy">
-                    <span>CONTINENTES</span>
+                    <img src="assets/images/period/pangea.jpg" alt="<?= paleo_text('Representação do supercontinente Pangeia'); ?>" loading="lazy">
+                    <span><?= paleo_text('CONTINENTES'); ?></span>
                 </div>
                 <div class="period-event-content">
-                    <span>ERA PALEOZOICA E MESOZOICA</span>
-                    <h3>A formação e fragmentação da Pangeia</h3>
+                    <span><?= paleo_text('ERA PALEOZOICA E MESOZOICA'); ?></span>
+                    <h3><?= paleo_text('A formação e fragmentação da Pangeia'); ?></h3>
                     <p>
-                        Os continentes já estiveram unidos em um enorme
-                        supercontinente chamado Pangeia. Ao longo de milhões
-                        de anos, ele se fragmentou, contribuindo para a
-                        configuração dos continentes atuais.
+                        <?= paleo_text('Os continentes já estiveram unidos em um enorme supercontinente chamado Pangeia. Ao longo de milhões de anos, ele se fragmentou, contribuindo para a configuração dos continentes atuais.'); ?>
                     </p>
                 </div>
             </article>
 
             <article class="period-event-card">
                 <div class="period-event-image">
-                    <img src="assets/images/period/dinosaurs.jpg" alt="Representação de dinossauros" loading="lazy">
-                    <span>BIODIVERSIDADE</span>
+                    <img src="assets/images/period/dinosaurs.jpg" alt="<?= paleo_text('Representação de dinossauros'); ?>" loading="lazy">
+                    <span><?= paleo_text('BIODIVERSIDADE'); ?></span>
                 </div>
                 <div class="period-event-content">
-                    <span>ERA MESOZOICA</span>
-                    <h3>A diversificação dos dinossauros</h3>
+                    <span><?= paleo_text('ERA MESOZOICA'); ?></span>
+                    <h3><?= paleo_text('A diversificação dos dinossauros'); ?></h3>
                     <p>
-                        Durante a Era Mesozoica, os dinossauros se
-                        diversificaram e ocuparam diferentes ambientes,
-                        tornando-se um dos grupos mais marcantes da
-                        história da vida terrestre.
+                        <?= paleo_text('Durante a Era Mesozoica, os dinossauros se diversificaram e ocuparam diferentes ambientes, tornando-se um dos grupos mais marcantes da história da vida terrestre.'); ?>
                     </p>
                 </div>
             </article>
 
             <article class="period-event-card">
                 <div class="period-event-image">
-                    <img src="assets/images/period/extinction.jpg" alt="Representação da extinção do Cretáceo-Paleógeno" loading="lazy">
-                    <span>EXTINÇÕES</span>
+                    <img src="assets/images/period/extinction.jpg" alt="<?= paleo_text('Representação da extinção do Cretáceo-Paleógeno'); ?>" loading="lazy">
+                    <span><?= paleo_text('EXTINÇÕES'); ?></span>
                 </div>
                 <div class="period-event-content">
-                    <span>FINAL DO CRETÁCEO</span>
-                    <h3>A extinção em massa do Cretáceo</h3>
+                    <span><?= paleo_text('FINAL DO CRETÁCEO'); ?></span>
+                    <h3><?= paleo_text('A extinção em massa do Cretáceo'); ?></h3>
                     <p>
-                        Há aproximadamente 66 milhões de anos, um grande
-                        evento de extinção eliminou os dinossauros não
-                        avianos e diversos outros grupos de organismos,
-                        provocando profundas mudanças nos ecossistemas.
+                        <?= paleo_text('Há aproximadamente 66 milhões de anos, um grande evento de extinção eliminou os dinossauros não avianos e diversos outros grupos de organismos, provocando profundas mudanças nos ecossistemas.'); ?>
                     </p>
                 </div>
             </article>
 
             <article class="period-event-card">
                 <div class="period-event-image">
-                    <img src="assets/images/period/ice_age.jpg" alt="Representação de uma paisagem da Era do Gelo" loading="lazy">
-                    <span>CLIMA</span>
+                    <img src="assets/images/period/ice_age.jpg" alt="<?= paleo_text('Representação de uma paisagem da Era do Gelo'); ?>" loading="lazy">
+                    <span><?= paleo_text('CLIMA'); ?></span>
                 </div>
                 <div class="period-event-content">
-                    <span>PERÍODO QUATERNÁRIO</span>
-                    <h3>As grandes glaciações</h3>
+                    <span><?= paleo_text('PERÍODO QUATERNÁRIO'); ?></span>
+                    <h3><?= paleo_text('As grandes glaciações'); ?></h3>
                     <p>
-                        Durante o Quaternário, o planeta passou por
-                        importantes ciclos de avanço e recuo das geleiras,
-                        influenciando o clima, os ambientes e a distribuição
-                        de diversas espécies.
+                        <?= paleo_text('Durante o Quaternário, o planeta passou por importantes ciclos de avanço e recuo das geleiras, influenciando o clima, os ambientes e a distribuição de diversas espécies.'); ?>
                     </p>
                 </div>
             </article>

@@ -28,9 +28,17 @@ $validContinents = [
 ];
 
 if ($search !== '') {
+    $englishIds = paleo_is_english() ? paleo_search_names($conn, $search) : [];
+    $englishCondition = '';
+    foreach ($englishIds as $i => $id) {
+        $key = 'english_id_' . $i;
+        $englishCondition .= ' OR species.id = :' . $key;
+        $params[$key] = $id;
+    }
     $conditions[] = "(
         species.name LIKE :search_name
         OR species.scientific_name LIKE :search_scientific
+        $englishCondition
     )";
 
     $params['search_name'] = '%' . $search . '%';
@@ -231,33 +239,33 @@ $geologicalTimes = $conn->query("
 <main class="species-section">
     <header class="catalog-header">
         <div class="catalog-container">
-            <h1>Espécies</h1>
-            <p>Explore a diversidade da vida pré-histórica.</p>
+            <h1><?= paleo_text('Espécies'); ?></h1>
+            <p><?= paleo_text('Explore a diversidade da vida pré-histórica.'); ?></p>
         </div>
     </header>
 
     <div class="catalog-container catalog-body">
         <div class="species-search">
-            <form method="GET" action="index.php" aria-label="Pesquisar e filtrar espécies">
+            <form method="GET" action="index.php" aria-label="<?= paleo_text('Pesquisar e filtrar espécies'); ?>">
                 <input
                     type="hidden"
                     name="page"
                     value="species"
                 >
                 <div class="search-area">
-                    <label class="sr-only" for="species-search-input">Nome da espécie</label>
+                    <label class="sr-only" for="species-search-input"><?= paleo_text('Nome da espécie'); ?></label>
                     <div class="search-input">
-                        <input type="search" id="species-search-input" name="search" placeholder="Buscar espécie..." value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
+                        <input type="search" id="species-search-input" name="search" placeholder="<?= paleo_text('Buscar espécie...'); ?>" value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
-                    <button type="submit" class="filter-button">Buscar</button>
+                    <button type="submit" class="filter-button"><?= paleo_text('Buscar'); ?></button>
                 </div>
                 <div class="filters">
                     <div class="filter">
                         <label for="diet">
-                            Dieta
+                            <?= paleo_text('Dieta'); ?>
                         </label>
                         <select name="diet" id="diet">
-                            <option value="">Todas</option>
+                            <option value=""><?= paleo_text('Todas'); ?></option>
 
                             <?php
                             $dietOptions = [
@@ -274,7 +282,7 @@ $geologicalTimes = $conn->query("
                                     value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); ?>"
                                     <?= $diet === $value ? 'selected' : ''; ?>
                                 >
-                                    <?= $label; ?>
+                                    <?= paleo_text($label); ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -282,11 +290,11 @@ $geologicalTimes = $conn->query("
 
                     <div class="filter">
                         <label for="period">
-                            Tempo geológico
+                            <?= paleo_text('Tempo geológico'); ?>
                         </label>
 
                         <select name="period" id="period">
-                            <option value="">Todos</option>
+                            <option value=""><?= paleo_text('Todos'); ?></option>
 
                             <?php foreach ($geologicalTimes as $time) { ?>
                                 <?php
@@ -318,7 +326,7 @@ $geologicalTimes = $conn->query("
                                     value="<?= (int) $time['id']; ?>"
                                     <?= (string) $period === (string) $time['id'] ? 'selected' : ''; ?>
                                 >
-                                    <?= htmlspecialchars($timeLabel, ENT_QUOTES, 'UTF-8'); ?>
+                                    <?= implode(' → ', array_map('paleo_text', explode(' → ', $timeLabel))); ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -326,16 +334,16 @@ $geologicalTimes = $conn->query("
 
                     <div class="filter">
                         <label for="continent">
-                            Continente
+                            <?= paleo_text('Continente'); ?>
                         </label>
                         <select name="continent" id="continent">
-                            <option value="">Todos</option>
+                            <option value=""><?= paleo_text('Todos'); ?></option>
                             <?php foreach ($validContinents as $continentOption) { ?>
                                 <option
                                     value="<?= htmlspecialchars($continentOption, ENT_QUOTES, 'UTF-8'); ?>"
                                     <?= $continent === $continentOption ? 'selected' : ''; ?>
                                 >
-                                    <?= htmlspecialchars($continentOption, ENT_QUOTES, 'UTF-8'); ?>
+                                    <?= paleo_text($continentOption); ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -343,26 +351,26 @@ $geologicalTimes = $conn->query("
 
                 </div>
                 <div class="catalog-actions">
-                    <a href="index.php?page=species" class="clear-button">Limpar filtros</a>
+                    <a href="index.php?page=species" class="clear-button"><?= paleo_text('Limpar filtros'); ?></a>
                 </div>
             </form>
         </div>
 
         <div class="catalog-results-summary">
             <?php $resultCount = count($speciesList); ?>
-            <p><strong><?= $resultCount; ?></strong> <?= $resultCount === 1 ? 'espécie encontrada' : 'espécies encontradas'; ?></p>
+            <p><strong><?= $resultCount; ?></strong> <?= paleo_text($resultCount === 1 ? 'espécie encontrada' : 'espécies encontradas'); ?></p>
             <?php if ($resultCount > 0) { ?>
-                <span>Por período geológico</span>
+                <span><?= paleo_text('Por período geológico'); ?></span>
             <?php } ?>
         </div>
 
         <?php if (empty($speciesList)) { ?>
             <div class="no-results">
-                <h2>Nenhuma espécie encontrada</h2>
+                <h2><?= paleo_text('Nenhuma espécie encontrada'); ?></h2>
                 <p>
-                    Tente alterar os filtros ou o termo pesquisado.
+                    <?= paleo_text('Tente alterar os filtros ou o termo pesquisado.'); ?>
                 </p>
-                <a href="index.php?page=species">Ver todas as espécies &rarr;</a>
+                <a href="index.php?page=species"><?= paleo_text('Ver todas as espécies →'); ?></a>
             </div>
 
         <?php } ?>
@@ -371,9 +379,9 @@ $geologicalTimes = $conn->query("
                 <section class="period-group">
                     <div class="period-title">
                         <h2>
-                            <?= htmlspecialchars($periodName, ENT_QUOTES, 'UTF-8'); ?>
+                            <?= paleo_text($periodName); ?>
                         </h2>
-                        <span class="period-count"><?= count($speciesGroup); ?> <?= count($speciesGroup) === 1 ? 'espécie' : 'espécies'; ?></span>
+                        <span class="period-count"><?= count($speciesGroup); ?> <?= paleo_text(count($speciesGroup) === 1 ? 'espécie' : 'espécies'); ?></span>
                     </div>
                     <div class="species-grid">
                         <?php foreach ($speciesGroup as $species) { ?>

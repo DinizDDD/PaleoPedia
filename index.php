@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/translator.php';
+paleo_init($conn);
 
 $page = $_GET['page'] ?? 'home';
 
@@ -51,14 +53,15 @@ if (!is_string($page) || !in_array($page, $validPages, true)) {
             break;
     }
 }
+paleo_begin_render();
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="<?= paleo_is_english() ? 'en-US' : 'pt-BR'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?></title>
+    <title><?= str_starts_with($title, 'Paleopedia - ') ? 'Paleopedia - ' . paleo_text(substr($title, 13)) : paleo_escape($title); ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php
@@ -108,12 +111,12 @@ if (!is_string($page) || !in_array($page, $validPages, true)) {
             case 'not_found':
                 ?>
                 <main class="not-found-page">
-                    <h1>Página não encontrada</h1>
-                    <p>O endereço solicitado não existe no Paleopedia ou não está disponível.</p>
+                    <h1><?= paleo_text('Página não encontrada'); ?></h1>
+                    <p><?= paleo_text('O endereço solicitado não existe no Paleopedia ou não está disponível.'); ?></p>
                     <div class="not-found-links">
-                        <a href="index.php?page=home">Voltar à página inicial</a>
-                        <a href="index.php?page=species">Explorar espécies</a>
-                        <a href="index.php?page=period">Explorar tempos geológicos</a>
+                        <a href="index.php?page=home"><?= paleo_text('Voltar à página inicial'); ?></a>
+                        <a href="index.php?page=species"><?= paleo_text('Explorar espécies'); ?></a>
+                        <a href="index.php?page=period"><?= paleo_text('Explorar tempos geológicos'); ?></a>
                     </div>
                 </main>
                 <?php
@@ -121,6 +124,7 @@ if (!is_string($page) || !in_array($page, $validPages, true)) {
         }
     ?>
 
+    <?= paleo_translation_notice(); ?>
     <?php require 'includes/footer.php'; ?>
 
     <script src="assets/js/navbar.js" defer></script>
@@ -129,3 +133,4 @@ if (!is_string($page) || !in_array($page, $validPages, true)) {
     <?php endif; ?>
 </body>
 </html>
+<?php paleo_finish_render(); ?>

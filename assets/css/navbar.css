@@ -156,3 +156,45 @@
         background: color-mix(in srgb, var(--Laranja) 10%, transparent); border-radius: 6px; 
     }
 }
+
+
+/* SELETOR DE IDIOMA */
+
+.site-nav .nav-item.nav-language {
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid var(--Laranja);
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: color .2s ease, background-color .2s ease;
+}
+
+/* Ícone de globo, sem dependência de bibliotecas externas. */
+.site-nav .nav-item.nav-language::before {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Remove o sublinhado somente do seletor. */
+.site-nav .nav-item.nav-language::after {
+    display: none;
+}
+
+.site-nav .nav-item.nav-language:hover {
+    background-color: var(--Laranja);
+    color: var(--Preto);
+}
+
+@media (max-width: 700px) {
+    .site-nav .nav-item.nav-language {
+        width: auto;
+        align-self: flex-start;
+        margin-top: 8px;
+    }
+}

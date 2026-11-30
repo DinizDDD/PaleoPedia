@@ -90,15 +90,15 @@ if (!$species) {
     if (!headers_sent()) {
         http_response_code(404);
     }
-    echo '<main class="species-page"><h1>Espécie não encontrada</h1>';
-    echo '<p><a href="index.php?page=species">Voltar à lista de espécies</a></p></main>';
+    echo '<main class="species-page"><h1>' . paleo_text('Espécie não encontrada') . '</h1>';
+    echo '<p><a href="index.php?page=species">' . paleo_text('Voltar à lista de espécies') . '</a></p></main>';
     return;
 }
 
 function formatValue($value)
 {
     if ($value === null || $value === '') {
-        return 'Não informado';
+        return paleo_text('Não informado');
     }
 
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
@@ -107,11 +107,11 @@ function formatValue($value)
 function formatNumber($value, $unit = '')
 {
     if ($value === null || $value === '') {
-        return 'Não informado';
+        return paleo_text('Não informado');
     }
 
-    $number = number_format((float) $value, 2, ',', '.');
-    $number = rtrim(rtrim($number, '0'), ',');
+    $number = number_format((float) $value, 2, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.');
+    $number = rtrim(rtrim($number, '0'), paleo_is_english() ? '.' : ',');
 
     return $number . ($unit !== '' ? ' ' . $unit : '');
 }
@@ -314,29 +314,29 @@ $relatedSpecies = array_values(array_filter(
             <?php if (!empty($species['image_path'])) { ?>
                 <img
                     src="<?= formatValue($species['image_path']); ?>"
-                    alt="<?= formatValue($species['name']); ?>"
+                    alt="<?= paleo_display($species['name']); ?>"
                 >
             <?php } ?>
             <div class="species-hero-overlay"></div>
             <div class="species-hero-title">
                 <h1>
-                    <?= mb_strtoupper(formatValue($species['name']), 'UTF-8'); ?>
+                    <?= paleo_display($species['name'], true); ?>
                 </h1>
             </div>
 
             <div class="species-hero-info">
-                <h2>
+                <h2 translate="no">
                     <?= formatValue($species['scientific_name']); ?>
                 </h2>
                 <h4>
-                    <?= mb_strtoupper(formatValue(getDietName($species['diet'])), 'UTF-8'); ?>
+                    <?= paleo_display(getDietName($species['diet']), true); ?>
                     |
-                    <?= mb_strtoupper(formatValue($geologicalTimeByType['periodo'] ?? null), 'UTF-8'); ?>
+                    <?= paleo_display($geologicalTimeByType['periodo'] ?? null, true); ?>
                     |
-                    <?= mb_strtoupper(formatValue($species['continent']), 'UTF-8'); ?>
+                    <?= paleo_display($species['continent'], true); ?>
                 </h4>
                 <p>
-                    <?= formatValue($species['summary']); ?>
+                    <?= paleo_display($species['summary']); ?>
                 </p>
             </div>
         </div>
@@ -346,11 +346,10 @@ $relatedSpecies = array_values(array_filter(
 
     <section class="species-basic-section">
         <div class="species-section-title">
-            <span>INFORMAÇÕES</span>
-            <h2>Características da espécie</h2>
+            <span><?= paleo_text('INFORMAÇÕES'); ?></span>
+            <h2><?= paleo_text('Características da espécie'); ?></h2>
             <p>
-                Conheça as principais características físicas, biológicas
-                e geográficas desta espécie.
+                <?= paleo_text('Conheça as principais características físicas, biológicas e geográficas desta espécie.'); ?>
             </p>
         </div>
 
@@ -361,28 +360,28 @@ $relatedSpecies = array_values(array_filter(
                 <div class="species-characteristics-heading">
 
                     <div>
-                        <h3>Dimensões físicas</h3>
-                        <p>Proporções e tamanho corporal</p>
+                        <h3><?= paleo_text('Dimensões físicas'); ?></h3>
+                        <p><?= paleo_text('Proporções e tamanho corporal'); ?></p>
                     </div>
                 </div>
 
                 <div class="species-characteristics-list">
                     <div class="species-characteristics-row">
-                        <span>Comprimento</span>
+                        <span><?= paleo_text('Comprimento'); ?></span>
                         <strong>
                             <?= formatNumber($species['length'], 'm'); ?>
                         </strong>
                     </div>
 
                     <div class="species-characteristics-row">
-                        <span>Altura</span>
+                        <span><?= paleo_text('Altura'); ?></span>
                         <strong>
                             <?= formatNumber($species['height'], 'm'); ?>
                         </strong>
                     </div>
 
                     <div class="species-characteristics-row">
-                        <span>Peso</span>
+                        <span><?= paleo_text('Peso'); ?></span>
                         <strong>
                             <?= formatNumber($species['weight'], 'kg'); ?>
                         </strong>
@@ -394,23 +393,23 @@ $relatedSpecies = array_values(array_filter(
                 <div class="species-characteristics-heading">
 
                     <div>
-                        <h3>Características biológicas</h3>
-                        <p>Alimentação e ambiente</p>
+                        <h3><?= paleo_text('Características biológicas'); ?></h3>
+                        <p><?= paleo_text('Alimentação e ambiente'); ?></p>
                     </div>
                 </div>
 
                 <div class="species-characteristics-list">
                     <div class="species-characteristics-row">
-                        <span>Dieta</span>
+                        <span><?= paleo_text('Dieta'); ?></span>
                         <strong>
-                            <?= formatValue(getDietName($species['diet'])); ?>
+                            <?= paleo_display(getDietName($species['diet'])); ?>
                         </strong>
                     </div>
 
                     <div class="species-characteristics-row">
-                        <span>Habitat</span>
+                        <span><?= paleo_text('Habitat'); ?></span>
                         <strong>
-                            <?= formatValue($species['habitat']); ?>
+                            <?= paleo_display($species['habitat']); ?>
                         </strong>
                     </div>
                 </div>
@@ -419,33 +418,33 @@ $relatedSpecies = array_values(array_filter(
             <div class="species-characteristics-group">
                 <div class="species-characteristics-heading">
                     <div>
-                        <h3>Distribuição temporal e geográfica</h3>
-                        <p>Quando e onde viveu</p>
+                        <h3><?= paleo_text('Distribuição temporal e geográfica'); ?></h3>
+                        <p><?= paleo_text('Quando e onde viveu'); ?></p>
                     </div>
                 </div>
                 <div class="species-characteristics-list">
                     <div class="species-characteristics-row">
-                        <span>Período geológico</span>
+                        <span><?= paleo_text('Período geológico'); ?></span>
                         <strong>
-                            <?= formatValue($geologicalTimeByType['periodo'] ?? null); ?>
+                            <?= paleo_display($geologicalTimeByType['periodo'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">
-                        <span>Época geológica</span>
+                        <span><?= paleo_text('Época geológica'); ?></span>
                         <strong>
-                            <?= formatValue($geologicalTimeByType['epoca'] ?? null); ?>
+                            <?= paleo_display($geologicalTimeByType['epoca'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">
-                        <span>Idade geológica</span>
+                        <span><?= paleo_text('Idade geológica'); ?></span>
                         <strong>
-                            <?= formatValue($geologicalTimeByType['idade'] ?? null); ?>
+                            <?= paleo_display($geologicalTimeByType['idade'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">
-                        <span>Continente</span>
+                        <span><?= paleo_text('Continente'); ?></span>
                         <strong>
-                            <?= formatValue($species['continent']); ?>
+                            <?= paleo_display($species['continent']); ?>
                         </strong>
                     </div>
                 </div>
@@ -458,8 +457,8 @@ $relatedSpecies = array_values(array_filter(
     <section class="species-dark-section species-taxonomy-section">
         <div class="species-dark-content">
             <div class="species-section-title species-section-title-dark">
-                <span>CLASSIFICAÇÃO CIENTÍFICA</span>
-                <h2>Taxonomia</h2>
+                <span><?= paleo_text('CLASSIFICAÇÃO CIENTÍFICA'); ?></span>
+                <h2><?= paleo_text('Taxonomia'); ?></h2>
             </div>
 
             <div class="taxonomy-table">
@@ -467,9 +466,9 @@ $relatedSpecies = array_values(array_filter(
                     <?php foreach ($taxonomy as $taxon) { ?>
                         <div class="taxonomy-row">
                             <span class="taxonomy-rank">
-                                <?= formatValue(ucfirst($taxon['rank'])); ?>
+                                <?= paleo_text(paleo_rank($taxon['rank'])); ?>
                             </span>
-                            <span class="taxonomy-name">
+                            <span class="taxonomy-name" translate="no">
                                 <?= formatValue($taxon['name']); ?>
                             </span>
                         </div>
@@ -478,7 +477,7 @@ $relatedSpecies = array_values(array_filter(
                 <?php } else { ?>
 
                     <p class="species-empty-message">
-                        Informações taxonômicas não disponíveis.
+                        <?= paleo_text('Informações taxonômicas não disponíveis.'); ?>
                     </p>
                 <?php } ?>
             </div>
@@ -489,11 +488,10 @@ $relatedSpecies = array_values(array_filter(
 
     <section class="species-content-section species-editorial-section">
         <div class="species-section-title">
-            <span>CONHECENDO A ESPÉCIE</span>
-            <h2>Comportamento e ecologia</h2>
+            <span><?= paleo_text('CONHECENDO A ESPÉCIE'); ?></span>
+            <h2><?= paleo_text('Comportamento e ecologia'); ?></h2>
             <p>
-                Explore os hábitos, o ambiente e as características
-                que marcaram a história desta espécie.
+                <?= paleo_text('Explore os hábitos, o ambiente e as características que marcaram a história desta espécie.'); ?>
             </p>
         </div>
 
@@ -504,25 +502,25 @@ $relatedSpecies = array_values(array_filter(
                 <?php if (!empty($species['behavior_image_path'])) { ?>
                     <img
                         src="<?= formatValue($species['behavior_image_path']); ?>"
-                        alt="Representação do comportamento de <?= formatValue($species['name']); ?>"
+                        alt="<?= paleo_text('Representação do comportamento de ' . $species['name']); ?>"
                         loading="lazy"
                     >
                 <?php } ?>
 
                 <span class="editorial-image-caption">
-                    COMPORTAMENTO
+                    <?= paleo_text('COMPORTAMENTO'); ?>
                 </span>
             </div>
             <div class="editorial-content editorial-behavior-content">
                 <div class="editorial-heading">
                     <span class="editorial-number">01</span>
                     <span class="editorial-label">
-                        HÁBITOS E LOCOMOÇÃO
+                        <?= paleo_text('HÁBITOS E LOCOMOÇÃO'); ?>
                     </span>
                 </div>
-                <h3>Como vivia esta espécie?</h3>
+                <h3><?= paleo_text('Como vivia esta espécie?'); ?></h3>
                 <p>
-                    <?= formatValue($species['behavior']); ?>
+                    <?= paleo_display($species['behavior']); ?>
                 </p>
                 <div class="editorial-bottom-line"></div>
             </div>
@@ -535,24 +533,24 @@ $relatedSpecies = array_values(array_filter(
                 <div class="editorial-heading">
                     <span class="editorial-number">02</span>
                     <span class="editorial-label">
-                        AMBIENTE E RELAÇÕES ECOLÓGICAS
+                        <?= paleo_text('AMBIENTE E RELAÇÕES ECOLÓGICAS'); ?>
                     </span>
                 </div>
-                <h3>O ambiente em que habitava</h3>
+                <h3><?= paleo_text('O ambiente em que habitava'); ?></h3>
                 <p>
-                    <?= formatValue($species['ecology']); ?>
+                    <?= paleo_display($species['ecology']); ?>
                 </p>
                 <div class="editorial-ecology-details">
                     <div>
-                        <span>HABITAT</span>
+                        <span><?= paleo_text('HABITAT'); ?></span>
                         <strong>
-                            <?= formatValue($species['habitat']); ?>
+                            <?= paleo_display($species['habitat']); ?>
                         </strong>
                     </div>
                     <div>
-                        <span>BIOMA</span>
+                        <span><?= paleo_text('BIOMA'); ?></span>
                         <strong>
-                            <?= formatValue($species['biome']); ?>
+                            <?= paleo_display($species['biome']); ?>
                         </strong>
                     </div>
                 </div>
@@ -562,12 +560,12 @@ $relatedSpecies = array_values(array_filter(
                 <?php if (!empty($species['ecology_image_path'])) { ?>
                     <img
                         src="<?= formatValue($species['ecology_image_path']); ?>"
-                        alt="Representação do ambiente ecológico de <?= formatValue($species['name']); ?>"
+                        alt="<?= paleo_text('Representação do ambiente ecológico de ' . $species['name']); ?>"
                         loading="lazy"
                     >
                 <?php } ?>
                 <span class="editorial-image-caption">
-                    CONTEXTO ECOLÓGICO
+                    <?= paleo_text('CONTEXTO ECOLÓGICO'); ?>
                 </span>
             </div>
         </article>
@@ -579,13 +577,13 @@ $relatedSpecies = array_values(array_filter(
                 <?php if (!empty($species['curiosities_image_path'])) { ?>
                     <img
                         src="<?= formatValue($species['curiosities_image_path']); ?>"
-                        alt="Características marcantes de <?= formatValue($species['name']); ?>"
+                        alt="<?= paleo_text('Características marcantes de ' . $species['name']); ?>"
                         loading="lazy"
                     >
                 <?php } ?>
                 <div class="editorial-curiosities-overlay">
-                    <span>03 — CARACTERÍSTICAS MARCANTES</span>
-                    <h3>O que torna esta espécie especial?</h3>
+                    <span><?= paleo_text('03 — CARACTERÍSTICAS MARCANTES'); ?></span>
+                    <h3><?= paleo_text('O que torna esta espécie especial?'); ?></h3>
                 </div>
             </div>
 
@@ -593,10 +591,10 @@ $relatedSpecies = array_values(array_filter(
                 <span class="editorial-curiosities-number">03</span>
                 <div class="editorial-curiosities-text">
                     <span class="editorial-label">
-                        CURIOSIDADES
+                        <?= paleo_text('CURIOSIDADES'); ?>
                     </span>
                     <p>
-                        <?= formatValue($species['curiosities']); ?>
+                        <?= paleo_display($species['curiosities']); ?>
                     </p>
                 </div>
             </div>
@@ -608,10 +606,10 @@ $relatedSpecies = array_values(array_filter(
     <section class="species-dark-section species-related-section">
         <div class="species-dark-content">
             <div class="species-section-title species-section-title-dark">
-                <span>COMPARTILHARAM O PASSADO</span>
-                <h2>Espécies relacionadas</h2>
+                <span><?= paleo_text('COMPARTILHARAM O PASSADO'); ?></span>
+                <h2><?= paleo_text('Espécies relacionadas'); ?></h2>
                 <p>
-                    Conheça outras espécies que podem ter convivido com essa.
+                    <?= paleo_text('Conheça outras espécies que podem ter convivido com essa.'); ?>
                 </p>
             </div>
             <?php if (!empty($relatedSpecies)) { ?>
@@ -626,20 +624,20 @@ $relatedSpecies = array_values(array_filter(
 
                                     <img
                                         src="<?= formatValue($related['image_path']); ?>"
-                                        alt="<?= formatValue($related['name']); ?>"
+                                        alt="<?= paleo_display($related['name']); ?>"
                                         loading="lazy"
                                     >
                                 <?php } ?>
                             </div>
                             <div class="related-species-content">
                                 <strong>
-                                    <?= formatValue($related['name']); ?>
+                                    <?= paleo_display($related['name']); ?>
                                 </strong>
-                                <span>
+                                <span translate="no">
                                     <?= formatValue($related['scientific_name']); ?>
                                 </span>
                                 <div class="related-species-link">
-                                    <span>Conhecer espécie</span>
+                                    <span><?= paleo_text('Conhecer espécie'); ?></span>
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </div>
                             </div>
@@ -648,7 +646,7 @@ $relatedSpecies = array_values(array_filter(
                 </div>
             <?php } else { ?>
                 <p class="species-empty-message">
-                    Nenhuma espécie relacionada encontrada.
+                    <?= paleo_text('Nenhuma espécie relacionada encontrada.'); ?>
                 </p>
             <?php } ?>
         </div>
@@ -658,11 +656,10 @@ $relatedSpecies = array_values(array_filter(
 
     <section class="species-content-section species-discovery-section">
         <div class="species-section-title">
-            <span>REGISTRO FOSSILÍFERO</span>
-            <h2>Descoberta</h2>
+            <span><?= paleo_text('REGISTRO FOSSILÍFERO'); ?></span>
+            <h2><?= paleo_text('Descoberta'); ?></h2>
             <p>
-                Conheça os registros e as informações sobre a descoberta
-                dos fósseis desta espécie.
+                <?= paleo_text('Conheça os registros e as informações sobre a descoberta dos fósseis desta espécie.'); ?>
             </p>
         </div>
 
@@ -671,40 +668,40 @@ $relatedSpecies = array_values(array_filter(
                 <?php if (!empty($species['discovery_image_path'])) { ?>
                     <img
                         src="<?= formatValue($species['discovery_image_path']); ?>"
-                        alt="Registro fóssil de <?= formatValue($species['name']); ?>"
+                        alt="<?= paleo_text('Registro fóssil de ' . $species['name']); ?>"
                         loading="lazy"
                     >
                 <?php } ?>
 
                 <span class="discovery-image-caption">
-                    REGISTRO FOSSILÍFERO
+                    <?= paleo_text('REGISTRO FOSSILÍFERO'); ?>
                 </span>
             </div>
 
             <div class="discovery-information">
                 <div class="discovery-item">
-                    <span>ANO DE DESCOBERTA</span>
+                    <span><?= paleo_text('ANO DE DESCOBERTA'); ?></span>
                     <strong>
                         <?= formatValue((isset($species['discovery_year']) && (int) $species['discovery_year'] > 0) ? $species['discovery_year'] : null); ?>
                     </strong>
                 </div>
 
                 <div class="discovery-item">
-                    <span>LOCAL DA DESCOBERTA</span>
+                    <span><?= paleo_text('LOCAL DA DESCOBERTA'); ?></span>
                     <strong>
-                        <?= formatValue($species['discovery_local']); ?>
+                        <?= paleo_display($species['discovery_local']); ?>
                     </strong>
                 </div>
 
                 <div class="discovery-item">
-                    <span>FORMAÇÃO GEOLÓGICA</span>
+                    <span><?= paleo_text('FORMAÇÃO GEOLÓGICA'); ?></span>
                     <strong>
                         <?= formatValue($species['formation']); ?>
                     </strong>
                 </div>
 
                 <div class="discovery-item">
-                    <span>DESCOBERTO POR</span>
+                    <span><?= paleo_text('DESCOBERTO POR'); ?></span>
                     <strong>
                         <?= formatValue($species['discovered_by']); ?>
                     </strong>

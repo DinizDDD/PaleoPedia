@@ -46,12 +46,12 @@ $result = $conn->query($sql);
 ?>
 
 <section class="spotlight_banner">
-    <h2 class="spotlight-title" id="spotlight-heading">ESPÉCIES EM DESTAQUE</h2>
+    <h2 class="spotlight-title" id="spotlight-heading"><?= paleo_text('ESPÉCIES EM DESTAQUE'); ?></h2>
 
-    <div class="carousel-container" role="region" aria-roledescription="carrossel" aria-labelledby="spotlight-heading">
+    <div class="carousel-container" role="region" aria-roledescription="<?= paleo_text('carrossel'); ?>" aria-labelledby="spotlight-heading">
 
-        <button type="button" class="carousel-btn prev-btn" aria-label="Espécie anterior">&#10094;</button>
-        <button type="button" class="carousel-btn next-btn" aria-label="Próxima espécie">&#10095;</button>
+        <button type="button" class="carousel-btn prev-btn" aria-label="<?= paleo_text('Espécie anterior'); ?>">&#10094;</button>
+        <button type="button" class="carousel-btn next-btn" aria-label="<?= paleo_text('Próxima espécie'); ?>">&#10095;</button>
 
         <div class="carousel">
             <?php while ($species = $result->fetch(PDO::FETCH_ASSOC)) { ?>
@@ -69,14 +69,14 @@ $result = $conn->query($sql);
                     ? 'background-image: url("' . $imagePath . '");'
                     : '';
                 ?>
-                <div class="slide" role="group" aria-roledescription="slide">
+                <div class="slide" role="group" aria-roledescription="<?= paleo_text('slide'); ?>">
                     <a href="index.php?page=species_info&slug=<?= urlencode($species['slug']); ?>">
                         <div class="spotlight-div"<?php if ($backgroundStyle !== '') { ?> style="<?= htmlspecialchars($backgroundStyle, ENT_QUOTES, 'UTF-8'); ?>"<?php } ?>>
                             <div class="text">
-                                <h3><?= htmlspecialchars(mb_strtoupper($species['name'] ?? '', 'UTF-8'), ENT_QUOTES, 'UTF-8'); ?></h3>
-                                <p class="scientific-h2"><?= htmlspecialchars($species['scientific_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
-                                <h4><?= htmlspecialchars(mb_strtoupper($species['diet'] ?? '', 'UTF-8'), ENT_QUOTES, 'UTF-8'); ?> | <?= htmlspecialchars(mb_strtoupper($species['period_name'] ?? 'Não informado', 'UTF-8'), ENT_QUOTES, 'UTF-8'); ?> | <?= htmlspecialchars(mb_strtoupper($species['continent'] ?? '', 'UTF-8'), ENT_QUOTES, 'UTF-8'); ?></h4>
-                                <p class="spotlight-summary"><?= htmlspecialchars($species['summary'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+                                <h3><?= paleo_text($species['name'] ?? '', true); ?></h3>
+                                <p class="scientific-h2" translate="no"><?= htmlspecialchars($species['scientific_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+                                <h4><?= paleo_text($species['diet'] ?? '', true); ?> | <?= paleo_text($species['period_name'] ?? 'Não informado', true); ?> | <?= paleo_text($species['continent'] ?? '', true); ?></h4>
+                                <p class="spotlight-summary"><?= paleo_text($species['summary'] ?? ''); ?></p>
                             </div>
                         </div>
                     </a>
