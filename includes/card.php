@@ -38,7 +38,8 @@
                             'onívoro' => 'Onívoro',
                             'piscívoro' => 'Piscívoro',
                             'insetívoro' => 'Insetívoro',
-                            'filtrador' => 'Filtrador'
+                            'filtrador' => 'Filtrador',
+                            'detritívoro' => 'Detritívoro'
                         ];
 
                         echo paleo_text($dietNames[$species['diet'] ?? ''] ?? 'Não informada');

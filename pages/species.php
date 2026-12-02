@@ -51,7 +51,8 @@ $validDiets = [
     'onívoro',
     'piscívoro',
     'insetívoro',
-    'filtrador'
+    'filtrador',
+    'detritívoro'
 ];
 
 if (in_array($diet, $validDiets, true)) {
@@ -275,7 +276,8 @@ $geologicalTimes = $conn->query("
                                 'onívoro' => 'Onívoro',
                                 'piscívoro' => 'Piscívoro',
                                 'insetívoro' => 'Insetívoro',
-                                'filtrador' => 'Filtrador'
+                                'filtrador' => 'Filtrador',
+                                'detritívoro' => 'Detritívoro'
                             ];
 
                             foreach ($dietOptions as $value => $label) {
