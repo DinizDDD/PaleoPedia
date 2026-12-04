@@ -1,5 +1,3 @@
-@import url('./variables.css');
-
 .species-section {
     color-scheme: dark;
     --catalog-paper: var(--Cinza-Fundo);

@@ -1,5 +1,3 @@
-@import url('./variables.css');
-
 .period-page {
     background-color: var(--Bege);
     color: var(--Preto);
@@ -304,7 +302,7 @@
 
                 &:last-child {
                     min-width: 220px;
-                    color: var(--Cinza-Claro);
+                    color: var(--Cinza-Texto);
                 }
             }
         }
@@ -454,7 +452,7 @@
         }
 
         .period-scale-empty {
-            color: color-mix(in srgb, var(--Preto) 30%, transparent);
+            color: var(--Cinza-Texto);
             text-align: center;
         }
 
@@ -696,7 +694,7 @@
 
         > span {
             color: var(--Marrom-Claro);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
         }
@@ -765,7 +763,7 @@
             width: 88%;
 
             .period-hero-label {
-                font-size: 0.72rem;
+                font-size: 0.75rem;
                 letter-spacing: 2px;
             }
 
@@ -816,7 +814,7 @@
 
             thead th {
                 padding: 15px 18px;
-                font-size: 0.72rem;
+                font-size: 0.75rem;
             }
 
             tbody td {
@@ -847,7 +845,7 @@
 
             thead th {
                 padding: 17px 15px;
-                font-size: 0.68rem;
+                font-size: 0.75rem;
             }
 
             tbody td {

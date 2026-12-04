@@ -1,5 +1,3 @@
-@import url('./variables.css');
-
 .not-found-page {
     min-height: min(86svh, 850px);
     display: flex;

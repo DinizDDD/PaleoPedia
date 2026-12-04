@@ -1,5 +1,3 @@
-@import url('./variables.css');
-
 .species-page {
     width: 100%;
     background: var(--Branco);
@@ -370,7 +368,7 @@
     background: color-mix(in srgb, var(--Marrom-Escuro) 88%, transparent);
     color: var(--Branco);
     font-family: var(--font-primary);
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
@@ -397,9 +395,9 @@
 }
 
 .editorial-label {
-    color: var(--Cinza-Claro);
+    color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 1.6;
@@ -448,9 +446,9 @@
 }
 
 .editorial-ecology-details span {
-    color: var(--Cinza-Claro);
+    color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
@@ -507,7 +505,7 @@
     margin-bottom: 13px;
     color: var(--Laranja);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -554,46 +552,6 @@
     font-size: 15px;
     line-height: 2;
     text-align: justify;
-}
-
-/* CONTEXTO */
-
-.species-environment-section {
-    margin-top: 10px;
-}
-
-.environment-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.environment-card {
-    min-height: 150px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px solid color-mix(in srgb, var(--Branco-Puro) 15%, transparent);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--Branco-Puro) 6%, transparent);
-}
-
-.environment-card span {
-    margin-bottom: 12px;
-    color: var(--Laranja);
-    font-family: var(--font-primary);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.environment-card strong {
-    color: var(--Branco);
-    font-family: var(--font-primary);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.4;
 }
 
 /* ESPECIES */
@@ -761,7 +719,7 @@
     background: color-mix(in srgb, var(--Marrom-Escuro) 90%, transparent);
     color: var(--Branco);
     font-family: var(--font-primary);
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
@@ -794,7 +752,7 @@
 .discovery-item span {
     color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -821,10 +779,6 @@
 /* RESPONSIVIDADE */
 
 @media (max-width: 1000px){
-
-    .environment-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
     .related-species-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -884,9 +838,6 @@
         padding-left: 3%;
     }
 
-    .related-species-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
 }
 
@@ -920,7 +871,7 @@
     }
 
     .species-hero-info h4 {
-        font-size: 10px;
+        font-size: 12px;
         letter-spacing: 0.5px;
     }
 
@@ -939,19 +890,13 @@
         padding: 75px 20px;
     }
 
-    .environment-grid,
-    .related-species-grid,
-    .discovery-grid {
-        grid-template-columns: 1fr;
-    }
-
     .taxonomy-row {
         grid-template-columns: 120px 1fr;
         min-height: 60px;
     }
 
     .taxonomy-rank {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .taxonomy-name {
@@ -966,12 +911,6 @@
 
     .discovery-item:last-child {
         border-bottom: none;
-    }
-
-    .species-basic-section {
-        width: calc(100% - 40px);
-        padding-top: 75px;
-        padding-bottom: 75px;
     }
 
     .species-characteristics-group {
@@ -1143,10 +1082,6 @@
         font-size: 32px;
     }
 
-    .editorial-label {
-        font-size: 9px;
-    }
-
     .editorial-ecology-details {
         grid-template-columns: 1fr;
     }
@@ -1164,10 +1099,9 @@
     outline-color: var(--Laranja); 
 }
 
-.species-editorial-section .editorial-label,
-.species-editorial-section .editorial-ecology-details span {
-    color: var(--Marrom-Claro); 
-}
+
+
+/* LINKS PARA OS TEMPOS GEOLOGICOS */
 
 .species-page .species-geotime-link {
     color: inherit;

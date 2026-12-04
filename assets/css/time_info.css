@@ -1,5 +1,3 @@
-@import url('./variables.css');
-
 .time-info-page {
     width: 100%;
     background: var(--Branco);
@@ -71,7 +69,7 @@
     margin-bottom: 45px;
     color: color-mix(in srgb, var(--Branco-Puro) 65%, transparent);
     font-family: var(--font-primary);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -103,7 +101,7 @@
     margin-bottom: 15px;
     color: var(--Laranja);
     font-family: var(--font-primary);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -157,7 +155,7 @@
     margin-bottom: 12px;
     color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
 }
@@ -222,7 +220,7 @@
 .time-info-fact > span {
     color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -278,7 +276,7 @@
     margin-bottom: 25px;
     color: var(--Laranja);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -450,7 +448,7 @@
     justify-content: center;
     color: var(--Borda-Cinza);
     font-family: var(--font-primary);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -486,7 +484,7 @@
     margin-top: 25px;
     color: var(--Marrom-Claro);
     font-family: var(--font-primary);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     transition: gap 0.3s ease;
 }
@@ -563,7 +561,7 @@
     margin-bottom: 9px;
     color: var(--Laranja);
     font-family: var(--font-primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -805,7 +803,7 @@
 
     .time-info-division-date {
         gap: 10px;
-        font-size: 10px;
+        font-size: 12px;
     }
 
 }
