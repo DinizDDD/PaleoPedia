@@ -1168,3 +1168,26 @@
 .species-editorial-section .editorial-ecology-details span {
     color: var(--Marrom-Claro); 
 }
+
+.species-page .species-geotime-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .2s ease;
+}
+
+.species-characteristics-row .species-geotime-link {
+    color: var(--Marrom-Claro);
+}
+
+.species-characteristics-row .species-geotime-link:hover {
+    color: var(--Marrom);
+}
+
+.species-hero-info .species-geotime-link:hover {
+    color: var(--Laranja);
+}
+
+.species-hero-info .species-geotime-link:focus-visible {
+    outline-color: var(--Laranja);
+}

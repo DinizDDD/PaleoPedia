@@ -104,16 +104,35 @@ function formatValue($value)
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-function formatNumber($value, $unit = '')
+function formatNumber($value, $unit = '', $decimals = 2)
 {
     if ($value === null || $value === '') {
         return paleo_text('Não informado');
     }
 
-    $number = number_format((float) $value, 2, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.');
+    $number = number_format((float) $value, $decimals, paleo_is_english() ? '.' : ',', paleo_is_english() ? ',' : '.');
     $number = rtrim(rtrim($number, '0'), paleo_is_english() ? '.' : ',');
 
     return $number . ($unit !== '' ? ' ' . $unit : '');
+}
+
+function formatWeight($value): string
+{
+    if ($value === null || $value === '' || !is_numeric($value) || (float) $value < 0) {
+        return paleo_text('Não informado');
+    }
+
+    $kg = (float) $value;
+
+    if ($kg < 1) {
+        return formatNumber($kg * 1000, 'g');
+    }
+
+    if ($kg >= 1000) {
+        return formatNumber($kg / 1000, 't', 6);
+    }
+
+    return formatNumber($kg, 'kg', 3);
 }
 
 function getDietName($diet)
@@ -123,7 +142,9 @@ function getDietName($diet)
         'herbívoro' => 'Herbívoro',
         'onívoro' => 'Onívoro',
         'piscívoro' => 'Piscívoro',
-        'insetívoro' => 'Insetívoro'
+        'insetívoro' => 'Insetívoro',
+        'filtrador' => 'Filtrador',
+        'detritívoro' => 'Detritívoro'
     ];
 
     return $diets[$diet] ?? $diet;
@@ -143,7 +164,7 @@ while ($geotimeId) {
     $visitedGeotimeIds[$geotimeId] = true;
 
     $timeStmt = $conn->prepare("
-        SELECT id, name, type, parent_id
+        SELECT id, name, slug, type, parent_id
         FROM geo_time
         WHERE id = :id
         LIMIT 1
@@ -164,7 +185,7 @@ $geologicalTime = array_reverse($geologicalTime);
 
 $geologicalTimeByType = [];
 foreach ($geologicalTime as $time) {
-    $geologicalTimeByType[$time['type']] = $time['name'];
+    $geologicalTimeByType[$time['type']] = $time;
 }
 
 $geologicalTimeNames = array_column($geologicalTime, 'name');
@@ -173,6 +194,19 @@ $geologicalTimeText = implode(' → ', $geologicalTimeNames);
 
 if ($geologicalTimeText === '') {
     $geologicalTimeText = 'Não informado';
+}
+
+function speciesGeologicalLink(?array $time, bool $upper = false): string
+{
+    $label = paleo_display($time['name'] ?? null, $upper);
+
+    if (empty($time['slug']) || empty($time['name'])) {
+        return $label;
+    }
+
+    $url = 'index.php?page=time_info&slug=' . rawurlencode($time['slug']);
+
+    return '<a class="species-geotime-link" href="' . paleo_escape($url) . '">' . $label . '</a>';
 }
 
 /* TAXONOMIA */
@@ -331,7 +365,7 @@ $relatedSpecies = array_values(array_filter(
                 <h4>
                     <?= paleo_display(getDietName($species['diet']), true); ?>
                     |
-                    <?= paleo_display($geologicalTimeByType['periodo'] ?? null, true); ?>
+                    <?= speciesGeologicalLink($geologicalTimeByType['periodo'] ?? null, true); ?>
                     |
                     <?= paleo_display($species['continent'], true); ?>
                 </h4>
@@ -383,7 +417,7 @@ $relatedSpecies = array_values(array_filter(
                     <div class="species-characteristics-row">
                         <span><?= paleo_text('Peso'); ?></span>
                         <strong>
-                            <?= formatNumber($species['weight'], 'kg'); ?>
+                            <?= formatWeight($species['weight']); ?>
                         </strong>
                     </div>
                 </div>
@@ -426,19 +460,19 @@ $relatedSpecies = array_values(array_filter(
                     <div class="species-characteristics-row">
                         <span><?= paleo_text('Período geológico'); ?></span>
                         <strong>
-                            <?= paleo_display($geologicalTimeByType['periodo'] ?? null); ?>
+                            <?= speciesGeologicalLink($geologicalTimeByType['periodo'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">
                         <span><?= paleo_text('Época geológica'); ?></span>
                         <strong>
-                            <?= paleo_display($geologicalTimeByType['epoca'] ?? null); ?>
+                            <?= speciesGeologicalLink($geologicalTimeByType['epoca'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">
                         <span><?= paleo_text('Idade geológica'); ?></span>
                         <strong>
-                            <?= paleo_display($geologicalTimeByType['idade'] ?? null); ?>
+                            <?= speciesGeologicalLink($geologicalTimeByType['idade'] ?? null); ?>
                         </strong>
                     </div>
                     <div class="species-characteristics-row">

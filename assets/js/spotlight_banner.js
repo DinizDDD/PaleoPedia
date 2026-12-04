@@ -4,6 +4,7 @@
     const slides = carousel ? [...carousel.querySelectorAll('.slide')] : [];
     if (!container || !carousel || slides.length === 0) return;
 
+    const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
     const prev = container.querySelector('.prev-btn');
     const next = container.querySelector('.next-btn');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,7 +17,7 @@
         slides.forEach((slide, i) => {
             const active = i === index;
             slide.setAttribute('aria-hidden', String(!active));
-            slide.setAttribute('aria-label', `${i + 1} de ${slides.length}`);
+            slide.setAttribute('aria-label', `${i + 1} ${isEnglish ? 'of' : 'de'} ${slides.length}`);
             slide.querySelectorAll('a,button').forEach(el => { el.tabIndex = active ? 0 : -1; });
         });
     };

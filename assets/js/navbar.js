@@ -1,19 +1,23 @@
-// Menu mobile. Não altera a navegação horizontal do desktop.
 (() => {
     const nav = document.querySelector('.site-nav');
     const toggle = nav?.querySelector('.nav-toggle');
     const menu = nav?.querySelector('#primary-navigation');
     if (!nav || !toggle || !menu) return;
 
+    const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+    const openLabel = isEnglish ? 'Open navigation menu' : 'Abrir menu de navegação';
+    const closeLabel = isEnglish ? 'Close navigation menu' : 'Fechar menu de navegação';
+    toggle.setAttribute('aria-label', openLabel);
+
     const closeMenu = () => {
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        toggle.setAttribute('aria-label', openLabel);
         menu.dataset.open = 'false';
     };
     toggle.addEventListener('click', () => {
         const open = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
         menu.dataset.open = String(open);
     });
     menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));

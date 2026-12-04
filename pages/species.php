@@ -88,15 +88,18 @@ if ($period !== '' && ctype_digit((string) $period)) {
 
 if (in_array($continent, $validContinents, true)) {
     $conditions[] = "
-        CONCAT(
-            ',',
-            REPLACE(
-                REPLACE(species.continent, ' e ', ','),
-                ', ',
+        (
+            CONCAT(
+                ',',
+                REPLACE(
+                    REPLACE(species.continent, ' e ', ','),
+                    ', ',
+                    ','
+                ),
                 ','
-            ),
-            ','
-        ) LIKE :continent
+            ) LIKE :continent
+            OR species.continent = 'Distribuição global'
+        )
     ";
 
     $params['continent'] = '%,' . $continent . ',%';
